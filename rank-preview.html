@@ -17,15 +17,15 @@
     :root {
       color-scheme: dark;
       font-family: Inter, "Segoe UI", sans-serif;
-      background: #0c1018;
-      color: #e8edf5;
+      background: #090c14;
+      color: #eef0ff;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
-      --panel: #151c28;
-      --panel-raised: #1b2533;
-      --border: #2b3849;
-      --muted: #9aa9bc;
-      --accent: #73a7ff;
+      --panel: #121623;
+      --panel-raised: #1c2235;
+      --border: #ffffff14;
+      --muted: #939bb5;
+      --accent: #a995ff;
     }
 
     * { box-sizing: border-box; }
@@ -34,37 +34,54 @@
       margin: 0;
       min-width: 320px;
       background:
-        radial-gradient(ellipse at 12% 0%, #183052 0, transparent 38rem),
-        #0c1018;
+        radial-gradient(ellipse at 15% 0%, #47308440 0, transparent 45rem),
+        radial-gradient(ellipse at 100% 30%, #153b4d30 0, transparent 40rem),
+        #090c14;
     }
 
     main {
-      width: min(1120px, calc(100% - 32px));
+      width: min(1280px, calc(100% - 48px));
       margin: 0 auto;
-      padding: 48px 0 64px;
+      padding: 24px 0 64px;
     }
 
     h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 10px; font-size: clamp(30px, 5vw, 46px); }
+    h1 { margin-bottom: 14px; font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.055em; }
     h2 { margin-bottom: 8px; font-size: 20px; }
     h3 { margin-bottom: 6px; font-size: 15px; }
     p { color: var(--muted); line-height: 1.55; }
-    .intro { max-width: 760px; margin-bottom: 28px; }
+    .intro { max-width: 780px; margin: 42px 0 32px; }
+    .intro p { max-width: 650px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .brand-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 750; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, #a995ff, #6962d8); color: #111123; font-size: 24px; }
+    .brand-caption, .eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .eyebrow { color: #b4a5ff; margin-bottom: 12px; }
+    .live-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid #74ddbb25; border-radius: 100px; color: #8ae5c8; font-size: 11px; background: #74ddbb08; }
+    .live-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8ae5c8; }
+    .feature-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .feature-chips span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 100px; color: #b5bdd4; background: #ffffff04; font-size: 11px; }
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
     }
 
     .panel {
       border: 1px solid var(--border);
-      border-radius: 14px;
-      background: color-mix(in srgb, var(--panel) 94%, transparent);
-      padding: 20px;
-      box-shadow: 0 16px 40px #0003;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #181c2c, var(--panel));
+      padding: 24px;
+      min-width: 0;
+      box-shadow: 0 24px 60px #0003, inset 0 1px #ffffff05;
     }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .panel-heading h2 { margin: 0; }
+    .panel-number { color: #7f779e; font: 12px "Consolas", monospace; }
+    .preview-panel { position: sticky; top: 24px; }
 
     .controls {
       display: grid;
@@ -72,20 +89,29 @@
       gap: 14px;
     }
 
-    .field { display: grid; gap: 7px; }
+    .field { display: grid; gap: 7px; align-content: start; }
     .field.wide { grid-column: 1 / -1; }
+    .control-heading { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 8px; }
+    .control-heading h3 { color: #d9d4f4; font-size: 13px; }
+    .control-heading p { margin: 0; font-size: 12px; }
+    .username-controls { grid-column: 1 / -1; }
+    [hidden] { display: none !important; }
     label { color: #dce5f1; font-size: 13px; font-weight: 650; }
     .hint { margin: 0; font-size: 12px; }
+    .format-options { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+    .format-options label { display: inline-flex; align-items: center; gap: 7px; }
+    .format-options input[type="checkbox"] { width: 16px; min-height: 16px; height: 16px; padding: 0; }
 
     input, select {
       width: 100%;
       min-height: 40px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #0f151f;
+      border-radius: 10px;
+      background: #0c101b;
       color: #f3f6fb;
-      padding: 9px 10px;
+      padding: 11px 12px;
       font: inherit;
+      font-size: 13px;
     }
 
     input[type="color"] {
@@ -98,20 +124,27 @@
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
+    input:disabled, select:disabled, button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .uuid-row { display: flex; gap: 8px; }
+    .uuid-row input { min-width: 0; color: #9bd9cc; font: 12px "Consolas", monospace; }
+    .lookup-note { margin: 0; color: var(--muted); font-size: 11px; }
 
     .preview {
-      min-height: 190px;
+      min-height: 220px;
       display: grid;
       align-content: center;
       gap: 15px;
       margin: 18px 0;
-      border: 1px solid #303b49;
-      border-radius: 10px;
-      padding: 20px;
+      border: 1px solid #a995ff25;
+      border-radius: 14px;
+      padding: 24px;
+      min-width: 0;
+      overflow: auto;
       background:
-        linear-gradient(90deg, transparent 49.8%, #ffffff08 50%, transparent 50.2%),
-        repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 18px),
-        #111821;
+        radial-gradient(ellipse at 50% 50%, #6f52af18, transparent 75%),
+        repeating-linear-gradient(90deg, #ffffff03 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(0deg, #ffffff03 0 1px, transparent 1px 24px),
+        #0c101b;
     }
 
     .preview-caption {
@@ -128,7 +161,14 @@
       font: 400 20px/1.8 "Minecraft", monospace;
       white-space: pre;
       text-shadow: 1px 1px 0 #000;
+      display: grid;
+      min-width: max-content;
     }
+    .preview-layer { grid-area: 1 / 1; }
+    .animation-list { display: grid; gap: 5px; }
+    .animation-item { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+    .animation-item span { flex: 1; }
+    .animation-item button { min-height: 28px; padding: 3px 7px; }
 
     .glyph {
       display: inline-block;
@@ -145,10 +185,10 @@
       overflow: auto;
       margin: 0;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      background: #0b1017;
-      color: #c8e1ff;
+      border-radius: 12px;
+      padding: 18px;
+      background: #090d16;
+      color: #bfc6f2;
       font: 13px/1.55 "Consolas", "Courier New", monospace;
       white-space: pre;
       tab-size: 2;
@@ -157,9 +197,9 @@
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     button {
       min-height: 38px;
-      border: 1px solid #40516a;
-      border-radius: 8px;
-      background: #202c3c;
+      border: 1px solid #ffffff18;
+      border-radius: 10px;
+      background: #22283b;
       color: #f3f6fb;
       padding: 8px 13px;
       font: inherit;
@@ -167,18 +207,19 @@
       font-weight: 650;
       cursor: pointer;
     }
-    button:hover { background: #2a3a50; }
-    button.primary { border-color: #6596ed; background: #2b5eaa; }
-    button.primary:hover { background: #3670c2; }
+    button:hover:not(:disabled) { background: #303650; }
+    button.primary { border-color: #b6a4ff66; background: linear-gradient(135deg, #8572dc, #6554bb); }
+    button.primary:hover:not(:disabled) { background: linear-gradient(135deg, #9884ee, #7866cc); }
+    .actions button { flex: 1; }
 
     .status { min-height: 18px; margin: 9px 0 0; font-size: 12px; }
     .status.error { color: #ff9a9a; }
     .status.success { color: #8be0a5; }
 
-    .catalog { display: grid; gap: 18px; margin-top: 22px; }
+    .catalog { display: grid; gap: 24px; margin-top: 32px; }
     .option-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 10px;
     }
     .option-card {
@@ -187,11 +228,13 @@
       gap: 5px;
       min-height: 88px;
       text-align: left;
-      padding: 12px;
+      padding: 16px;
+      background: #ffffff03;
     }
     .option-card[aria-pressed="true"] {
       border-color: var(--accent);
-      background: #213552;
+      background: #a995ff16;
+      box-shadow: inset 0 0 0 1px #a995ff25;
     }
     .option-card strong { font-size: 13px; }
     .option-card span {
@@ -208,9 +251,18 @@
       font-size: 12px;
     }
 
-    @media (max-width: 760px) {
-      main { padding-top: 30px; }
+    @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
+      .preview-panel { position: static; order: -1; }
+    }
+    @media (max-width: 480px) {
+      main { width: calc(100% - 24px); }
+      .panel { padding: 18px; border-radius: 16px; }
+      .controls { grid-template-columns: minmax(0, 1fr); }
+      .intro { margin-top: 32px; }
+      .brand-caption { display: none; }
+      .option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .option-card { padding: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -220,18 +272,25 @@
 </head>
 <body>
   <main>
+    <nav class="brand-bar" aria-label="Bleh rank studio">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">b</span>Bleh <span class="brand-caption">/ Rank studio</span></div>
+      <span class="live-badge">Live preview</span>
+    </nav>
     <header class="intro">
-      <h1>Custom rank preview</h1>
-      <p>Try every Bleh rank animation and text effect, combine them, then copy or download a sample <code>ranks.json</code>. Open this file locally, or publish it with GitHub Pages to share the preview.</p>
+      <p class="eyebrow">A little personality. Every pixel.</p>
+      <h1>Make your rank<br>look like you.</h1>
+      <p>Build your own colors, animations, and glow. See every change live, then export a ready-to-use <code>ranks.json</code> entry.</p>
+      <div class="feature-chips"><span>Unicode labels</span><span>Layered animations</span><span>Separate name styling</span><span>Automatic UUID lookup</span></div>
     </header>
 
     <div class="layout">
       <section class="panel" aria-labelledby="controls-title">
-        <h2 id="controls-title">Your rank</h2>
+        <div class="panel-heading"><h2 id="controls-title">Design your rank</h2><span class="panel-number">01 / EDITOR</span></div>
         <div class="controls">
           <div class="field">
             <label for="rank-label">Rank label</label>
-            <input id="rank-label" value="[VIP]" maxlength="32" autocomplete="off">
+            <input id="rank-label" value="[VIP]" autocomplete="off">
+            <p class="hint">1–32 Unicode codepoints; no controls or § formatting.</p>
           </div>
           <div class="field">
             <label for="player-name">Preview name</label>
@@ -239,9 +298,17 @@
           </div>
           <div class="field wide">
             <label for="player-key">Ranks JSON key</label>
-            <input id="player-key" value="ExamplePlayer" maxlength="64" autocomplete="off">
-            <p class="hint">Use the player’s Minecraft username, UUID, or a labeled UUID key. Replace this example before using the JSON in-game.</p>
+            <input id="player-key" value="ExamplePlayer" maxlength="64" autocomplete="off" aria-describedby="key-hint lookup-status">
+            <p id="key-hint" class="hint">Type a Minecraft username to fetch its UUID, or paste a UUID / username-UUID key.</p>
+            <label for="player-uuid">Player UUID</label>
+            <div class="uuid-row">
+              <input id="player-uuid" readonly placeholder="Your player's UUID will appear here">
+              <button id="retry-lookup" type="button" hidden>Retry</button>
+            </div>
+            <p id="lookup-status" class="status" role="status">Enter a username to look up its UUID.</p>
+            <p class="lookup-note">Public username lookup via <a href="https://playerdb.co/" target="_blank" rel="noopener noreferrer">PlayerDB</a>. No API key required.</p>
           </div>
+          <div class="control-heading"><h3>Color palette</h3><p>Start with a signature color, then add a moving blend.</p></div>
           <div class="field">
             <label for="rank-color">Color</label>
             <input id="rank-color" type="color" value="#ff5555">
@@ -250,13 +317,71 @@
             <label for="rank-color2">Second color</label>
             <input id="rank-color2" type="color" value="#5555ff">
           </div>
+          <div class="field wide">
+            <label for="palette">Palette (optional, 2-8 hex colors separated by commas)</label>
+            <input id="palette" placeholder="#FF5555, #55FFFF, #AA55FF">
+          </div>
+          <div class="control-heading"><h3>Text formatting</h3><p>Mix formatting with any animation or effect.</p></div>
+          <div class="field wide format-options">
+            <label><input id="bold" type="checkbox"> Bold</label>
+            <label><input id="italic" type="checkbox"> Italic</label>
+            <label><input id="underlined" type="checkbox"> Underline</label>
+            <label><input id="strikethrough" type="checkbox"> Strikethrough</label>
+          </div>
+          <div class="control-heading"><h3>Motion &amp; effects</h3><p>Layer up to four color animations with one text effect.</p></div>
           <div class="field">
             <label for="animation">Animation</label>
             <select id="animation"></select>
+            <div id="animation-list" class="animation-list"></div>
+            <label for="animation-add">Add animation (up to 4)</label>
+            <select id="animation-add"></select>
+            <button id="animation-add-button" type="button">Add animation</button>
           </div>
           <div class="field">
             <label for="effect">Text effect</label>
             <select id="effect"></select>
+          </div>
+          <div class="field">
+            <label for="animation-speed">Animation speed (0.1-5)</label>
+            <input id="animation-speed" type="number" min="0.1" max="5" step="0.1" value="1">
+          </div>
+          <div class="field">
+            <label for="effect-speed">Effect speed (0.1-5)</label>
+            <input id="effect-speed" type="number" min="0.1" max="5" step="0.1" value="1">
+          </div>
+          <div class="control-heading"><h3>Outline &amp; glow</h3><p>Outline works with any animation. Glow requires neon glow.</p></div>
+          <div class="field"><label for="outline">Outline</label><select id="outline"><option value="auto">Automatic (neon only)</option><option value="true">On</option><option value="false">Off</option></select></div>
+          <div class="field"><label for="outline-color">Outline color (default black)</label><input id="outline-color" placeholder="#RRGGBB or named color"></div>
+          <div class="field"><label for="glow-color">Glow color (optional)</label><input id="glow-color" placeholder="#RRGGBB or named color"></div>
+          <div class="field"><label for="outline-width">Outline width (0–3)</label><input id="outline-width" type="number" min="0" max="3" step="any" value="1"></div>
+          <div class="field"><label for="glow-radius">Glow radius (0–6)</label><input id="glow-radius" type="number" min="0" max="6" step="any" value="2"></div>
+          <div class="field"><label for="glow-strength">Glow strength (0–1)</label><input id="glow-strength" type="number" min="0" max="1" step="any" value="0.3137254901960784"></div>
+          <div class="field"><label for="transition-ms">Reload transition (ms, 0–2000)</label><input id="transition-ms" type="number" min="0" max="2000" step="any" value="300"></div>
+          <div class="field wide">
+            <label for="username-style">Username styling</label>
+            <select id="username-style"><option value="inherit">Inherit rank style</option><option value="custom">Separate style</option></select>
+          </div>
+          <div id="username-controls" class="username-controls controls" hidden>
+          <div class="field"><label for="username-bold">Username bold</label><select id="username-bold"><option value="inherit">Inherit</option><option value="true">On</option><option value="false">Off</option></select></div>
+          <div class="field"><label for="username-italic">Username italic</label><select id="username-italic"><option value="inherit">Inherit</option><option value="true">On</option><option value="false">Off</option></select></div>
+          <div class="field"><label for="username-underlined">Username underline</label><select id="username-underlined"><option value="inherit">Inherit</option><option value="true">On</option><option value="false">Off</option></select></div>
+          <div class="field"><label for="username-strikethrough">Username strikethrough</label><select id="username-strikethrough"><option value="inherit">Inherit</option><option value="true">On</option><option value="false">Off</option></select></div>
+          <div class="field"><label for="username-color">Username color</label><input id="username-color" type="color" value="#55ffff"></div>
+          <div class="field"><label for="username-color2">Username second color</label><input id="username-color2" type="color" value="#ff55ff"></div>
+          <div class="field"><label for="username-animation">Username animation</label><select id="username-animation"></select>
+            <div id="username-animation-list" class="animation-list"></div>
+            <label for="username-animation-add">Add username animation (up to 4)</label><select id="username-animation-add"></select>
+            <button id="username-animation-add-button" type="button">Add animation</button></div>
+          <div class="field"><label for="username-effect">Username effect</label><select id="username-effect"></select></div>
+          <div class="field"><label for="username-animation-speed">Username animation speed</label><input id="username-animation-speed" type="number" min="0.1" max="5" step="0.1" value="1"></div>
+          <div class="field"><label for="username-effect-speed">Username effect speed</label><input id="username-effect-speed" type="number" min="0.1" max="5" step="0.1" value="1"></div>
+          <div class="field wide"><label for="username-palette">Username palette (blank inherits rank palette)</label><input id="username-palette" placeholder="#55FFFF, #FF55FF"></div>
+          <div class="field"><label for="username-outline">Username outline</label><select id="username-outline"><option value="inherit">Inherit</option><option value="true">On</option><option value="false">Off</option></select></div>
+          <div class="field"><label for="username-outline-color">Username outline color (blank inherits)</label><input id="username-outline-color" placeholder="#RRGGBB or named color"></div>
+          <div class="field"><label for="username-glow-color">Username glow color (blank inherits)</label><input id="username-glow-color" placeholder="#RRGGBB or named color"></div>
+          <div class="field"><label for="username-outline-width">Username outline width (blank inherits)</label><input id="username-outline-width" type="number" min="0" max="3" step="any"></div>
+          <div class="field"><label for="username-glow-radius">Username glow radius (blank inherits)</label><input id="username-glow-radius" type="number" min="0" max="6" step="any"></div>
+          <div class="field"><label for="username-glow-strength">Username glow strength (blank inherits)</label><input id="username-glow-strength" type="number" min="0" max="1" step="any"></div>
           </div>
           <div class="field wide">
             <p id="style-description" class="hint" aria-live="polite"></p>
@@ -264,14 +389,14 @@
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="preview-title">
-        <h2 id="preview-title">Live preview</h2>
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel-heading"><h2 id="preview-title">The finishing touch</h2><span class="panel-number">02 / PREVIEW</span></div>
         <div class="preview">
           <div class="preview-caption">TAB LIST · NAME COLUMN</div>
           <div id="preview-line" class="preview-line" aria-label="Rank preview"></div>
           <p class="preview-note">Uses Minecraft Regular by JDGraphics, listed as public domain on FontSpace. In-game font metrics can differ.</p>
         </div>
-        <h3>Sample ranks.json</h3>
+        <div class="panel-heading"><h3>Ready-to-use JSON</h3><span class="panel-number">EXPORT</span></div>
         <pre id="json-output" class="json-box" aria-live="polite"></pre>
         <div class="actions">
           <button id="copy-json" class="primary" type="button">Copy JSON</button>
@@ -284,7 +409,7 @@
     <section class="catalog" aria-label="Available rank styles">
       <section class="panel">
         <h2>Animations</h2>
-        <p>Choose one animation. Click any option to preview it with your selected text effect.</p>
+        <p>Click a card for a single animation, or use Add animation and the arrow buttons to build an ordered pipeline.</p>
         <div id="animation-options" class="option-grid"></div>
       </section>
       <section class="panel">
@@ -294,7 +419,7 @@
       </section>
     </section>
 
-    <p class="caveat">This browser preview approximates Minecraft’s tab text. Font metrics and rendering can differ in-game. Upload the downloaded JSON only if you intend to update the shared ranks list; test with your own username or UUID.</p>
+    <p class="caveat">This browser preview approximates Minecraft’s tab text, glow and outline. Native rendering spreads these horizontally, with vertical spread capped at 1 pixel to keep rows compact. Font metrics and rendering can differ in-game. Upload the downloaded JSON only if you intend to update the shared ranks list; test with your own username or UUID.</p>
   </main>
 
   <script>
@@ -311,7 +436,9 @@
       { value: "fire", description: "Red, orange, and yellow flicker across the text." },
       { value: "ice", description: "A cool blue-and-white shimmer." },
       { value: "gold rush", description: "A gold highlight sweeps across the text." },
-      { value: "neon glow", description: "White text gets an outline and soft halo in your chosen color." }
+      { value: "neon glow", description: "White text gets a black outline and a soft halo in your chosen color." },
+      { value: "sparkle", description: "Occasional letters flash white, then settle back." },
+      { value: "glitch", description: "Brief cyan and magenta color flickers." }
     ];
 
     const effects = [
@@ -325,7 +452,9 @@
       { value: "jitter", description: "Letters move in quick, small random-looking steps." },
       { value: "fade", description: "The whole text fades in and out." },
       { value: "scramble", description: "Random-looking characters settle into the real text." },
-      { value: "blink", description: "The whole text periodically disappears and reappears." }
+      { value: "blink", description: "The whole text periodically disappears and reappears." },
+      { value: "wave reveal", description: "A traveling wave fades letters in and out." },
+      { value: "echo", description: "Fading copies trail behind gently moving text." }
     ];
 
     const byId = id => document.getElementById(id);
@@ -336,13 +465,168 @@
       color: byId("rank-color"),
       color2: byId("rank-color2"),
       animation: byId("animation"),
-      effect: byId("effect")
+      animationAdd: byId("animation-add"),
+      effect: byId("effect"),
+      bold: byId("bold"),
+      italic: byId("italic"),
+      underlined: byId("underlined"),
+      strikethrough: byId("strikethrough"),
+      palette: byId("palette"),
+      animationSpeed: byId("animation-speed"),
+      effectSpeed: byId("effect-speed"),
+      outline: byId("outline"),
+      outlineColor: byId("outline-color"),
+      glowColor: byId("glow-color"),
+      outlineWidth: byId("outline-width"),
+      glowRadius: byId("glow-radius"),
+      glowStrength: byId("glow-strength"),
+      transitionMs: byId("transition-ms"),
+      usernameStyle: byId("username-style"),
+      usernameBold: byId("username-bold"),
+      usernameItalic: byId("username-italic"),
+      usernameUnderlined: byId("username-underlined"),
+      usernameStrikethrough: byId("username-strikethrough"),
+      usernameColor: byId("username-color"),
+      usernameColor2: byId("username-color2"),
+      usernameAnimation: byId("username-animation"),
+      usernameAnimationAdd: byId("username-animation-add"),
+      usernameEffect: byId("username-effect"),
+      usernameAnimationSpeed: byId("username-animation-speed"),
+      usernameEffectSpeed: byId("username-effect-speed"),
+      usernamePalette: byId("username-palette"),
+      usernameOutline: byId("username-outline"),
+      usernameOutlineColor: byId("username-outline-color"),
+      usernameGlowColor: byId("username-glow-color"),
+      usernameOutlineWidth: byId("username-outline-width"),
+      usernameGlowRadius: byId("username-glow-radius"),
+      usernameGlowStrength: byId("username-glow-strength")
     };
     const previewLine = byId("preview-line");
     const jsonOutput = byId("json-output");
     const actionStatus = byId("action-status");
     let glyphs = [];
+    let previousGlyphs = [];
+    let currentStyles = null;
+    let previousStyles = null;
+    let transitionStarted = 0;
+    let transitionDuration = 0;
+    let rankAnimations = ["none"];
+    let usernameAnimations = ["none"];
     let startedAt = performance.now();
+    let lookupSequence = 0, lookupTimer = null, lookupController = null;
+    let lookupPending = false, resolvedProfile = null, resolvedQuery = "";
+    const profileCache = new Map();
+    const uuidInput = byId("player-uuid");
+    const lookupStatus = byId("lookup-status");
+    const retryLookup = byId("retry-lookup");
+
+    function parsePlayerKey(key) {
+      const uuidPattern = "(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})";
+      const formatUuid = value => value.replaceAll("-", "").toLowerCase()
+        .replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+      if (new RegExp(`^${uuidPattern}$`, "i").test(key))
+        return { kind: "uuid", uuid: formatUuid(key) };
+      const labeled = key.match(new RegExp(`^([A-Za-z0-9_]{1,16})-(${uuidPattern})$`, "i"));
+      if (labeled) return { kind: "labeled", username: labeled[1], uuid: formatUuid(labeled[2]) };
+      if (/^[A-Za-z0-9_]{1,16}$/.test(key)) return { kind: "username", username: key };
+      throw new Error("Use a Minecraft username, UUID, or username-UUID key.");
+    }
+
+    function setLookupStatus(message, state = "", retry = false) {
+      lookupStatus.textContent = message;
+      lookupStatus.className = `status ${state}`;
+      retryLookup.hidden = !retry;
+      controls.key.setAttribute("aria-busy", String(lookupPending));
+    }
+
+    function acceptProfile(query, profile) {
+      resolvedQuery = query.toLowerCase();
+      resolvedProfile = profile;
+      lookupPending = false;
+      uuidInput.value = profile.uuid;
+      controls.name.value = profile.username;
+      setLookupStatus(`Resolved ${profile.username}. JSON now uses its labeled UUID key.`, "success");
+      update();
+    }
+
+    async function fetchProfile(query, sequence) {
+      const controller = new AbortController();
+      lookupController = controller;
+      let timedOut = false;
+      const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 8000);
+      try {
+        const response = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(query)}`,
+          { signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+        if (!response.ok) {
+          if (response.status === 429) throw new Error("PlayerDB is rate-limiting lookups. Try again later.");
+          if (response.status === 404) throw new Error("No Minecraft player found with that username.");
+          throw new Error(`PlayerDB lookup failed (HTTP ${response.status}).`);
+        }
+        const body = await response.json();
+        if (body?.success !== true) throw new Error(body?.code === "player.not_found" ?
+          "No Minecraft player found with that username." : "PlayerDB could not resolve this player.");
+        const player = body?.data?.player;
+        if (typeof player?.id !== "string" || typeof player?.username !== "string" ||
+            !/^[A-Za-z0-9_]{1,16}$/.test(player.username) ||
+            player.username.toLowerCase() !== query.toLowerCase())
+          throw new Error("PlayerDB returned an invalid or mismatched profile.");
+        const id = parsePlayerKey(player.id);
+        if (id.kind !== "uuid") throw new Error("PlayerDB returned an invalid UUID.");
+        if (sequence !== lookupSequence) return;
+        const profile = { username: player.username, uuid: id.uuid };
+        if (profileCache.size >= 100) profileCache.delete(profileCache.keys().next().value);
+        profileCache.set(query.toLowerCase(), profile);
+        acceptProfile(query, profile);
+      } catch (error) {
+        if (sequence !== lookupSequence) return;
+        lookupPending = false;
+        const message = timedOut ? "UUID lookup timed out." :
+          error instanceof TypeError ? "Could not reach PlayerDB. Check your connection." :
+          error instanceof SyntaxError ? "PlayerDB returned an unreadable response." : error.message;
+        setLookupStatus(`${message} Retry, or export using the username instead.`, "error", true);
+        update();
+      } finally {
+        clearTimeout(timeout);
+        if (lookupController === controller) lookupController = null;
+      }
+    }
+
+    function scheduleLookup(force = false) {
+      const sequence = ++lookupSequence;
+      clearTimeout(lookupTimer);
+      if (lookupController) lookupController.abort();
+      lookupController = null;
+      resolvedProfile = null;
+      resolvedQuery = "";
+      lookupPending = false;
+      uuidInput.value = "";
+      const key = controls.key.value.trim();
+      if (!key) {
+        setLookupStatus("Enter a username to look up its UUID.");
+        update();
+        return;
+      }
+      let parsed;
+      try { parsed = parsePlayerKey(key); }
+      catch (error) {
+        setLookupStatus(error.message, "error");
+        update();
+        return;
+      }
+      if (parsed.kind !== "username") {
+        uuidInput.value = parsed.uuid;
+        if (parsed.username) controls.name.value = parsed.username;
+        setLookupStatus("UUID supplied directly. No online lookup needed.", "success");
+        update();
+        return;
+      }
+      const cached = profileCache.get(key.toLowerCase());
+      if (cached && !force) { acceptProfile(key, cached); return; }
+      lookupPending = true;
+      setLookupStatus(`Looking up ${key}... Export will be ready when the lookup finishes.`);
+      update();
+      lookupTimer = setTimeout(() => fetchProfile(key, sequence), force ? 0 : 600);
+    }
 
     function populateSelect(select, options) {
       for (const option of options) {
@@ -366,6 +650,7 @@
         button.append(name, description);
         button.addEventListener("click", () => {
           select.value = option.value;
+          if (select === controls.animation) rankAnimations = [option.value];
           update();
         });
         container.append(button);
@@ -373,9 +658,59 @@
     }
 
     populateSelect(controls.animation, animations);
+    populateSelect(controls.animationAdd, animations.filter(item => item.value !== "none"));
     populateSelect(controls.effect, effects);
+    populateSelect(controls.usernameAnimation, animations);
+    populateSelect(controls.usernameAnimationAdd, animations.filter(item => item.value !== "none"));
+    populateSelect(controls.usernameEffect, effects);
     populateCards(byId("animation-options"), animations, controls.animation);
     populateCards(byId("effect-options"), effects, controls.effect);
+
+    function renderAnimationList(username) {
+      const list = username ? usernameAnimations : rankAnimations;
+      const container = byId(username ? "username-animation-list" : "animation-list");
+      container.replaceChildren();
+      if (list.length < 2) return;
+      list.forEach((value, index) => {
+        const row = document.createElement("div");
+        row.className = "animation-item";
+        const label = document.createElement("span");
+        label.textContent = `${index + 1}. ${value}`;
+        row.append(label);
+        for (const [text, action, disabled] of [
+          ["↑", () => [list[index - 1], list[index]] = [list[index], list[index - 1]], index === 0],
+          ["↓", () => [list[index + 1], list[index]] = [list[index], list[index + 1]], index === list.length - 1],
+          ["Remove", () => list.splice(index, 1), false]
+        ]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = text;
+          button.disabled = disabled || (username && controls.usernameStyle.value !== "custom");
+          button.setAttribute("aria-label", `${text} ${value}`);
+          button.addEventListener("click", () => { action(); update(); });
+          row.append(button);
+        }
+        container.append(row);
+      });
+    }
+
+    for (const username of [false, true]) {
+      const select = username ? controls.usernameAnimation : controls.animation;
+      const add = username ? controls.usernameAnimationAdd : controls.animationAdd;
+      const button = byId(username ? "username-animation-add-button" : "animation-add-button");
+      select.addEventListener("input", () => {
+        if (username) usernameAnimations = [select.value];
+        else rankAnimations = [select.value];
+      });
+      button.addEventListener("click", () => {
+        let list = username ? usernameAnimations : rankAnimations;
+        if (list[0] === "none") list = [];
+        if (!list.includes(add.value) && list.length < 4) list.push(add.value);
+        if (username) usernameAnimations = list;
+        else rankAnimations = list;
+        update();
+      });
+    }
 
     function rgb(hex) {
       return [
@@ -400,7 +735,25 @@
       return color.map(channel => channel + (255 - channel) * 0.6 * factor);
     }
 
-    function animatedColor(animation, time, index, length, base, second) {
+    function paletteColor(palette, time, index, length, base) {
+      if (!palette.length) return base;
+      const position = ((time % 4000) / 4000 + index / Math.max(1, length)) % 1 * palette.length;
+      const stop = Math.floor(position);
+      return mixColor(rgb(palette[stop]), rgb(palette[(stop + 1) % palette.length]), position - stop);
+    }
+
+    function animatedColor(animation, time, index, length, base, second, palette = []) {
+      if (animation === "gradient wave" && palette.length) return base;
+      if (animation === "sparkle") {
+        const noise = glyphNoise(Math.floor(time / 120), index);
+        const amount = noise % 11n === 0n ? 1 - time % 120 / 120 : 0;
+        return mixColor(base, [255, 255, 255], amount);
+      }
+      if (animation === "glitch") {
+        if (time % 2400 >= 300) return base;
+        return mixColor(base, glyphNoise(Math.floor(time / 60), index) & 1n ?
+          [0, 255, 255] : [255, 0, 255], 0.75);
+      }
       if (animation === "neon glow") return [255, 255, 255];
       if (animation === "fire") {
         const phase = (time % 6000) / 1000 * Math.PI * 2;
@@ -459,6 +812,22 @@
       return mixColor(from, to, blend);
     }
 
+    function pipelineColor(style, time, index, length) {
+      const base = rgb(style.color), second = rgb(style.color2);
+      const paletteBase = paletteColor(style.palette, time, index, length, base);
+      let color = paletteBase;
+      for (const animation of style.animations) {
+        if (animation === "neon glow") {
+          if (style.animations.length === 1) color = [255, 255, 255];
+        } else {
+          color = animatedColor(animation, time, index, length,
+            animation === "gradient wave" ? (style.palette.length ? paletteBase : base) : color,
+            second, style.palette);
+        }
+      }
+      return color;
+    }
+
     function randomValue(bucket, index) {
       let value = (Math.imul(bucket + 1, 0x9e3779b1) ^
         Math.imul(index + 1, 0x85ebca6b)) >>> 0;
@@ -466,6 +835,17 @@
       value = Math.imul(value, 0x7feb352d) >>> 0;
       value ^= value >>> 15;
       return (value >>> 0) / 0x100000000;
+    }
+
+    function glyphNoise(frame, index) {
+      const mask = (1n << 64n) - 1n;
+      let value = ((BigInt(frame) + 1n) * 0x9E3779B97F4A7C15n ^
+        (BigInt(index) + 1n) * 0xBF58476D1CE4E5B9n) & mask;
+      value ^= value >> 30n;
+      value = value * 0xBF58476D1CE4E5B9n & mask;
+      value ^= value >> 27n;
+      value = value * 0x94D049BB133111EBn & mask;
+      return value ^ value >> 31n;
     }
 
     function glyphEffect(effect, time, index, length) {
@@ -522,14 +902,21 @@
         result.scramble = elapsed < duration + index * stagger;
       } else if (effect === "blink") {
         result.visible = time % 1800 < 1200;
+      } else if (effect === "wave reveal") {
+        const phase = time % 4000 / 4000 * Math.PI * 2 - index * 0.55;
+        result.opacity = 0.5 - 0.5 * Math.cos(phase);
+        result.visible = result.opacity > 0;
+      } else if (effect === "echo") {
+        const phase = time % 2400 / 2400 * Math.PI * 2;
+        result.x = 1.5 * Math.sin(phase);
+        result.y = 0.65 * Math.cos(phase);
       }
       return result;
     }
 
-    function renderGlyphs() {
-      const text = `${controls.label.value} ${controls.name.value}`;
+    function createGlyphs(text, layer) {
       const fragment = document.createDocumentFragment();
-      glyphs = Array.from(text, (character, index) => {
+      const result = Array.from(text, (character, index) => {
         const glyph = document.createElement("span");
         glyph.className = "glyph";
         glyph.textContent = character;
@@ -539,37 +926,164 @@
         fragment.append(glyph);
         return glyph;
       });
-      previewLine.replaceChildren(fragment);
+      layer.replaceChildren(fragment);
+      return result;
+    }
+
+    function renderGlyphs() {
+      const text = `${controls.label.value} ${controls.name.value}`;
+      const oldLayer = document.createElement("span"), newLayer = document.createElement("span");
+      oldLayer.className = newLayer.className = "preview-layer";
+      previousGlyphs = createGlyphs(text, oldLayer);
+      glyphs = createGlyphs(text, newLayer);
+      oldLayer.style.opacity = "0";
+      previewLine.replaceChildren(oldLayer, newLayer);
       previewLine.setAttribute("aria-label", text);
+      previousStyles = null;
       startedAt = performance.now();
     }
 
     function updateStyleDescription() {
-      const animation = animations.find(item => item.value === controls.animation.value);
+      const description = rankAnimations.map(value => animations.find(item => item.value === value).description).join(" ");
       const effect = effects.find(item => item.value === controls.effect.value);
+      controls.animation.value = rankAnimations[0];
+      controls.usernameAnimation.value = usernameAnimations[0];
       byId("style-description").textContent =
-        `${animation.description} ${effect.description}`;
-      controls.color2.disabled = controls.animation.value !== "gradient wave";
+        `${description} ${effect.description}`;
+      controls.color2.disabled = !rankAnimations.includes("gradient wave");
+      for (const [key, control] of Object.entries(controls))
+        if (key.startsWith("username") && key !== "usernameStyle")
+          control.disabled = controls.usernameStyle.value !== "custom";
+      byId("username-animation-add-button").disabled = controls.usernameStyle.value !== "custom";
+      byId("username-controls").hidden = controls.usernameStyle.value !== "custom";
+      renderAnimationList(false);
+      renderAnimationList(true);
       for (const [containerId, value] of [
-        ["animation-options", controls.animation.value],
+        ["animation-options", rankAnimations],
         ["effect-options", controls.effect.value]
       ]) {
         for (const button of byId(containerId).querySelectorAll("button"))
-          button.setAttribute("aria-pressed", String(button.firstElementChild.textContent === value));
+          button.setAttribute("aria-pressed", String(Array.isArray(value)
+            ? value.includes(button.firstElementChild.textContent) : button.firstElementChild.textContent === value));
       }
     }
 
-    function makeJson() {
-      const key = controls.key.value.trim();
-      if (!key) return null;
+    function readPalette(control) {
+      if (!control.value.trim()) return [];
+      const colors = control.value.split(",").map(value => value.trim().toUpperCase());
+      if (colors.length < 2 || colors.length > 8 || colors.some(value => !/^#[0-9A-F]{6}$/.test(value)))
+        throw new Error("Palettes need 2-8 valid #RRGGBB colors.");
+      return colors;
+    }
+
+    function readSpeed(control) {
+      const value = Number(control.value);
+      if (!control.value.trim() || !Number.isFinite(value) || value < 0.1 || value > 5)
+        throw new Error("Speed must be between 0.1 and 5.");
+      return value;
+    }
+
+    function readNumber(control, min, max, fallback) {
+      if (!control.value.trim() && fallback !== undefined) return fallback;
+      const value = Number(control.value);
+      if (!control.value.trim() || !Number.isFinite(value) || value < min || value > max)
+        throw new Error(`${control.labels[0].textContent} must be between ${min} and ${max}.`);
+      return value;
+    }
+
+    const namedColors = {
+      red: "#FF5555", dark_red: "#AA0000", gold: "#FFAA00", yellow: "#FFFF55",
+      green: "#55FF55", dark_green: "#00AA00", aqua: "#55FFFF", blue: "#5555FF",
+      dark_blue: "#0000AA", purple: "#AA00AA", pink: "#FF55FF", white: "#FFFFFF",
+      gray: "#AAAAAA", dark_gray: "#555555"
+    };
+    function readOptionalColor(control, fallback = null) {
+      const value = control.value.trim();
+      if (!value) return fallback;
+      if (!/^#[0-9a-f]{6}$/i.test(value) && !Object.hasOwn(namedColors, value))
+        throw new Error("Outline and glow colors must be #RRGGBB or a supported named color.");
+      return value;
+    }
+    function colorValue(value) { return value && (namedColors[value] || value); }
+
+    function readStyles() {
+      const usernameFlag = (control, fallback) =>
+        control.value === "inherit" ? fallback : control.value === "true";
       const rank = {
-        rank: controls.label.value,
-        color: controls.color.value.toUpperCase(),
-        animation: controls.animation.value,
-        effect: controls.effect.value
+        bold: controls.bold.checked, italic: controls.italic.checked,
+        underlined: controls.underlined.checked, strikethrough: controls.strikethrough.checked,
+        color: controls.color.value.toUpperCase(), color2: controls.color2.value.toUpperCase(),
+        animations: [...rankAnimations], effect: controls.effect.value,
+        animationSpeed: readSpeed(controls.animationSpeed), effectSpeed: readSpeed(controls.effectSpeed),
+        palette: readPalette(controls.palette),
+        outline: controls.outline.value === "auto" ? null : controls.outline.value === "true",
+        outlineColor: readOptionalColor(controls.outlineColor), glowColor: readOptionalColor(controls.glowColor),
+        outlineWidth: readNumber(controls.outlineWidth, 0, 3),
+        glowRadius: readNumber(controls.glowRadius, 0, 6),
+        glowStrength: readNumber(controls.glowStrength, 0, 1)
       };
-      if (controls.animation.value === "gradient wave")
-        rank.color2 = controls.color2.value.toUpperCase();
+      const username = controls.usernameStyle.value === "custom" ? {
+        bold: usernameFlag(controls.usernameBold, rank.bold),
+        italic: usernameFlag(controls.usernameItalic, rank.italic),
+        underlined: usernameFlag(controls.usernameUnderlined, rank.underlined),
+        strikethrough: usernameFlag(controls.usernameStrikethrough, rank.strikethrough),
+        color: controls.usernameColor.value.toUpperCase(), color2: controls.usernameColor2.value.toUpperCase(),
+        animations: [...usernameAnimations], effect: controls.usernameEffect.value,
+        animationSpeed: readSpeed(controls.usernameAnimationSpeed),
+        effectSpeed: readSpeed(controls.usernameEffectSpeed),
+        palette: controls.usernamePalette.value.trim() ? readPalette(controls.usernamePalette) : rank.palette,
+        outline: controls.usernameOutline.value === "inherit" ? rank.outline : controls.usernameOutline.value === "true",
+        outlineColor: readOptionalColor(controls.usernameOutlineColor, rank.outlineColor),
+        glowColor: readOptionalColor(controls.usernameGlowColor, rank.glowColor),
+        outlineWidth: readNumber(controls.usernameOutlineWidth, 0, 3, rank.outlineWidth),
+        glowRadius: readNumber(controls.usernameGlowRadius, 0, 6, rank.glowRadius),
+        glowStrength: readNumber(controls.usernameGlowStrength, 0, 1, rank.glowStrength)
+      } : rank;
+      return { rank, username, separate: controls.usernameStyle.value === "custom" };
+    }
+
+    function makeJson() {
+      const inputKey = controls.key.value.trim();
+      if (!inputKey) return null;
+      parsePlayerKey(inputKey);
+      const key = resolvedProfile && resolvedQuery === inputKey.toLowerCase()
+        ? `${resolvedProfile.username}-${resolvedProfile.uuid}` : inputKey;
+      const label = controls.label.value;
+      if (Array.from(label).length < 1 || Array.from(label).length > 32 ||
+          /[\u0000-\u001f\u007f-\u009f\u00a7\uD800-\uDFFF]/u.test(label))
+        throw new Error("Rank label must contain 1–32 Unicode codepoints without controls or §.");
+      const transitionMs = readNumber(controls.transitionMs, 0, 2000);
+      const styles = readStyles();
+      const serialize = style => {
+        const result = { color: style.color, animation: style.animations.length === 1 ? style.animations[0] : style.animations,
+          effect: style.effect, animationSpeed: style.animationSpeed, effectSpeed: style.effectSpeed,
+          outlineWidth: style.outlineWidth, glowRadius: style.glowRadius, glowStrength: style.glowStrength };
+        if (style.outlineColor) result.outlineColor = style.outlineColor;
+        if (style.outline !== null) result.outline = style.outline;
+        if (style.glowColor) result.glowColor = style.glowColor;
+        if (style.animations.includes("gradient wave")) result.color2 = style.color2;
+        if (style.palette.length) result.palette = style.palette;
+        for (const field of ["bold", "italic", "underlined", "strikethrough"])
+          if (style[field]) result[field] = true;
+        return result;
+      };
+      const rank = { rank: label, ...serialize(styles.rank), transitionMs };
+      if (controls.usernameStyle.value === "custom") {
+        rank.username = serialize(styles.username);
+        for (const [field, control] of [
+          ["bold", controls.usernameBold], ["italic", controls.usernameItalic],
+          ["underlined", controls.usernameUnderlined], ["strikethrough", controls.usernameStrikethrough]
+        ]) {
+          if (control.value === "inherit") delete rank.username[field];
+          else rank.username[field] = control.value === "true";
+        }
+        for (const [field, control] of [
+          ["palette", controls.usernamePalette], ["outlineColor", controls.usernameOutlineColor],
+          ["glowColor", controls.usernameGlowColor], ["outlineWidth", controls.usernameOutlineWidth],
+          ["glowRadius", controls.usernameGlowRadius], ["glowStrength", controls.usernameGlowStrength]
+        ]) if (!control.value.trim()) delete rank.username[field];
+        if (controls.usernameOutline.value === "inherit") delete rank.username.outline;
+      }
       const ranks = Object.create(null);
       ranks[key] = rank;
       return JSON.stringify(ranks, null, 2);
@@ -577,52 +1091,110 @@
 
     function update() {
       if (!glyphs.length ||
-          glyphs.map(glyph => glyph.textContent).join("") !==
+          glyphs.map(glyph => glyph.dataset.original).join("") !==
             `${controls.label.value} ${controls.name.value}`)
         renderGlyphs();
       updateStyleDescription();
-      const json = makeJson();
-      jsonOutput.textContent = json ?? "Enter a player username or UUID key to create the sample JSON.";
       actionStatus.textContent = "";
       actionStatus.className = "status";
+      try {
+        const styles = readStyles();
+        const duration = readNumber(controls.transitionMs, 0, 2000);
+        if (currentStyles && JSON.stringify(styles) !== JSON.stringify(currentStyles)) {
+          previousStyles = duration ? currentStyles : null;
+          transitionStarted = performance.now();
+          transitionDuration = duration;
+        }
+        currentStyles = styles;
+        const json = makeJson();
+        jsonOutput.textContent = lookupPending ? "Resolving player UUID..." :
+          json ?? "Enter a player username or UUID key to create the sample JSON.";
+        byId("copy-json").disabled = !json || lookupPending;
+        byId("download-json").disabled = !json || lookupPending;
+      } catch (error) {
+        jsonOutput.textContent = error.message;
+        actionStatus.textContent = error.message;
+        actionStatus.className = "status error";
+        byId("copy-json").disabled = true;
+        byId("download-json").disabled = true;
+      }
     }
 
     function animate() {
-      const time = performance.now() - startedAt;
-      const animation = controls.animation.value;
-      const effect = controls.effect.value;
-      const base = rgb(controls.color.value);
-      const second = rgb(controls.color2.value);
-      const textShadow = animation === "neon glow"
-        ? `-1px 0 ${controls.color.value}, 1px 0 ${controls.color.value}, 0 -1px ${controls.color.value}, 0 1px ${controls.color.value}, 0 0 6px ${controls.color.value}`
-        : "1px 1px 0 #000";
+      const now = performance.now();
+      const time = now - startedAt;
+      if (!currentStyles) { requestAnimationFrame(animate); return; }
       const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&?";
 
-      glyphs.forEach((glyph, index) => {
-        const movement = glyphEffect(effect, time, index, glyphs.length);
-        const color = animatedColor(animation, time, index, glyphs.length, base, second);
+      function drawLayer(layerGlyphs, styles) {
+       layerGlyphs.forEach((glyph, index) => {
+        const split = Array.from(controls.label.value).length + 1;
+        const separate = styles.separate;
+        const style = separate && index >= split ? styles.username : styles.rank;
+        const offset = separate && index >= split ? index - split : index;
+        const length = separate ? (index >= split ? glyphs.length - split : split) : glyphs.length;
+        const {effect} = style;
+        const movement = glyphEffect(effect, Math.floor(time * style.effectSpeed), offset, length);
+        const color = pipelineColor(style, Math.floor(time * style.animationSpeed), offset, length);
+        const neon = style.animations.includes("neon glow");
+        const defaultHalo = style.animations.length === 1
+          ? paletteColor(style.palette, time * style.animationSpeed, offset, length, rgb(style.color))
+          : color;
+        const outline = cssColor(style.outlineColor ? rgb(colorValue(style.outlineColor)) : [0, 0, 0]);
+        const halo = style.glowColor ? rgb(colorValue(style.glowColor)) : defaultHalo;
+        const haloCss = `rgba(${halo.map(Math.round).join(",")},${style.glowStrength})`;
+        const shadows = [];
+        const outlined = (style.outline ?? neon) && style.outlineWidth > 0;
+        if (outlined) {
+          const width = style.outlineWidth, vertical = Math.min(width, 1);
+          shadows.push(`${-width}px 0 ${outline}`, `${width}px 0 ${outline}`,
+            `0 ${-vertical}px ${outline}`, `0 ${vertical}px ${outline}`);
+        }
+        if (neon && style.glowRadius > 0 && style.glowStrength > 0)
+          shadows.push(`0 0 ${style.glowRadius * 3}px ${haloCss}`);
+        let textShadow = shadows.length ? shadows.join(", ") : (neon ? "none" : "1px 1px 0 #000");
+        if (style.bold) textShadow = `0.6px 0 currentColor, ${textShadow}`;
+        if (effect === "echo") {
+          const trails = [];
+          for (let layer = 3; layer > 0; --layer) {
+            const past = Math.max(0, time - layer * 120);
+            const echo = glyphEffect(effect, Math.floor(past * style.effectSpeed), offset, length);
+            const tint = pipelineColor(style, Math.floor(past * style.animationSpeed), offset, length);
+            trails.push(`${echo.x - movement.x}px ${echo.y - movement.y}px rgba(${tint.map(Math.round).join(",")},${0.3 / layer})`);
+          }
+          textShadow += ", " + trails.join(", ");
+        }
         glyph.style.color = cssColor(color);
+        glyph.style.fontStyle = style.italic ? "italic" : "normal";
+        glyph.style.textDecorationLine = [
+          style.underlined ? "underline" : "",
+          style.strikethrough ? "line-through" : ""
+        ].filter(Boolean).join(" ") || "none";
         glyph.style.opacity = String(movement.opacity);
         glyph.style.visibility = movement.visible ? "visible" : "hidden";
         glyph.style.transform = `translate(${movement.x}px, ${movement.y}px)`;
         glyph.style.textShadow = textShadow;
-        glyph.style.webkitTextStroke = animation === "neon glow"
-          ? `0.35px ${controls.color.value}`
-          : "0";
+        glyph.style.webkitTextStroke = "0";
         if (effect === "scramble" && movement.scramble) {
-          const bucket = Math.floor(time / 60);
+          const bucket = Math.floor(time * style.effectSpeed / 60);
           glyph.textContent = charset[Math.floor(randomValue(bucket, index) * charset.length)];
         } else if (glyph.textContent !== glyph.dataset.original) {
           glyph.textContent = glyph.dataset.original;
         }
       });
+      }
+      const blend = previousStyles ? Math.min(1, (now - transitionStarted) / transitionDuration) : 1;
+      glyphs[0]?.parentElement.style.setProperty("opacity", String(blend));
+      if (previousGlyphs[0]) previousGlyphs[0].parentElement.style.opacity = String(1 - blend);
+      if (previousStyles && blend < 1) drawLayer(previousGlyphs, previousStyles);
+      else previousStyles = null;
+      drawLayer(glyphs, currentStyles);
       requestAnimationFrame(animate);
     }
 
     for (const control of Object.values(controls))
-      control.addEventListener("input", update);
-    for (const control of [controls.animation, controls.effect])
-      control.addEventListener("change", update);
+      control.addEventListener("input", () => control === controls.key ? scheduleLookup() : update());
+    retryLookup.addEventListener("click", () => scheduleLookup(true));
 
     byId("copy-json").addEventListener("click", async () => {
       const json = makeJson();
