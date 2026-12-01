@@ -15,17 +15,27 @@
   
   "braindeathV1-e3c50f56-8314-4533-b51d-b1f8b2411554": {
     "rank": "[WOAT++]",
-    "color": "#6EA8FE",
+    "color": "#696969",
     "animation": "gradient wave",
-    "effect": "none",
+    "effect": "decode",
     "animationSpeed": 1,
     "effectSpeed": 1,
-    "outlineWidth": 1,
+    "outlineWidth": 3,
     "glowRadius": 2,
-    "glowStrength": 0,
-    "color2": "#C084FC",
-    "transitionMs": 300
-},
+    "glowStrength": 0.3137254901960784,
+    "outlineMode": "darken",
+    "outline": true,
+    "color2": "#7D00FF",
+    "transitionMs": 300,
+    "username": {
+      "color": "#7D00FF",
+      "animation": "gradient wave",
+      "effect": "none",
+      "animationSpeed": 1,
+      "effectSpeed": 1,
+      "color2": "#696969"
+    }
+  },
   
   "ImSepp-3b536af6-0902-4341-85e3-4984bca22476": {
     "rank": "Monke",
@@ -39,5 +49,49 @@
     "glowRadius": 2,
     "glowStrength": 0,
     "transitionMs": 300
+  },
+{
+  "Qtiey-3005c40c-9650-4f8c-8882-f3b897f5a431": {
+    "rank": "{❄ICEY❄}",
+    "color": "#FFFFFF",
+    "animation": "gradient wave",
+    "effect": [
+      "swap text",
+      "seasons",
+      "decode"
+    ],
+    "animationSpeed": 1,
+    "effectSpeed": 1,
+    "outlineWidth": 0,
+    "glowRadius": 2,
+    "glowStrength": 0.3137254901960784,
+    "outline": true,
+    "color2": "#0000FF",
+    "transitionMs": 300,
+    "alternateRank": "{☁ICEY☁}",
+    "username": {
+      "color": "#FFFFFF",
+      "animation": "gradient wave",
+      "effect": "seasons",
+      "animationSpeed": 1,
+      "effectSpeed": 1,
+      "color2": "#0000FF",
+      "bold": false
+    }
+  },
+  "IamBiggieCheese-8ae041f7-4a44-41ef-ac16-1d5acf045609": {
+    "rank": "OCD",
+    "color": "#3EC7EA",
+    "animation": "gradient wave",
+    "effect": "none",
+    "animationSpeed": 1,
+    "effectSpeed": 1,
+    "outlineWidth": 1,
+    "glowRadius": 2,
+    "glowStrength": 0.3137254901960784,
+    "color2": "#2D93E1",
+    "transitionMs": 300
   }
 }
+
+
