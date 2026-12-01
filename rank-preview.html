@@ -401,7 +401,8 @@
           <div class="disclosure-body controls">
           <div class="control-heading"><h3>Outline &amp; glow</h3><p>Outline works with any style. Glow requires the neon effect.</p></div>
           <div class="field"><label for="outline">Outline</label><select id="outline"><option value="auto">Automatic (neon only)</option><option value="true">On</option><option value="false">Off</option></select></div>
-          <div class="field"><label for="outline-color">Outline color (default black)</label><input id="outline-color" placeholder="#RRGGBB or named color"></div>
+          <div class="field"><label for="outline-mode">Outline color mode</label><select id="outline-mode"><option value="custom">Black / custom color</option><option value="darken">Darken text color</option></select></div>
+          <div class="field"><label for="outline-color">Custom outline color (blank is black)</label><input id="outline-color" placeholder="#RRGGBB or named color"></div>
           <div class="field"><label for="glow-color">Glow color (optional)</label><input id="glow-color" placeholder="#RRGGBB or named color"></div>
           <div class="field"><label for="outline-width">Outline width (0–3)</label><input id="outline-width" type="number" min="0" max="3" step="any" value="1"></div>
           <div class="field"><label for="glow-radius">Glow radius (0–6)</label><input id="glow-radius" type="number" min="0" max="6" step="any" value="2"></div>
@@ -427,6 +428,7 @@
           <div class="field"><label for="username-effect-speed">Username effect speed</label><input id="username-effect-speed" type="number" min="0.1" max="5" step="0.1" value="1"></div>
           <div class="field wide"><label for="username-palette">Username palette (blank inherits rank palette)</label><input id="username-palette" placeholder="#55FFFF, #FF55FF"></div>
           <div class="field"><label for="username-outline">Username outline</label><select id="username-outline"><option value="inherit">Inherit</option><option value="true">On</option><option value="false">Off</option></select></div>
+          <div class="field"><label for="username-outline-mode">Username outline color mode</label><select id="username-outline-mode"><option value="inherit">Inherit</option><option value="custom">Black / custom color</option><option value="darken">Darken text color</option></select></div>
           <div class="field"><label for="username-outline-color">Username outline color (blank inherits)</label><input id="username-outline-color" placeholder="#RRGGBB or named color"></div>
           <div class="field"><label for="username-glow-color">Username glow color (blank inherits)</label><input id="username-glow-color" placeholder="#RRGGBB or named color"></div>
           <div class="field"><label for="username-outline-width">Username outline width (blank inherits)</label><input id="username-outline-width" type="number" min="0" max="3" step="any"></div>
@@ -514,6 +516,7 @@
       animationSpeed: byId("animation-speed"),
       effectSpeed: byId("effect-speed"),
       outline: byId("outline"),
+      outlineMode: byId("outline-mode"),
       outlineColor: byId("outline-color"),
       glowColor: byId("glow-color"),
       outlineWidth: byId("outline-width"),
@@ -534,6 +537,7 @@
       usernameEffectSpeed: byId("username-effect-speed"),
       usernamePalette: byId("username-palette"),
       usernameOutline: byId("username-outline"),
+      usernameOutlineMode: byId("username-outline-mode"),
       usernameOutlineColor: byId("username-outline-color"),
       usernameGlowColor: byId("username-glow-color"),
       usernameOutlineWidth: byId("username-outline-width"),
@@ -827,7 +831,8 @@
       return mixColor(rgb(palette[stop]), rgb(palette[(stop + 1) % palette.length]), position - stop);
     }
 
-    function animatedColor(animation, time, index, length, base, second, palette = []) {
+    const swapTextIntervalMs = 2000;
+    function animatedColor(animation, time, index, length, base, second, palette = [], glitchPeriod = 2400) {
       if (animation === "gradient wave" && palette.length) return base;
       if (animation === "sparkle") {
         const noise = glyphNoise(Math.floor(time / 120), index);
@@ -835,7 +840,7 @@
         return mixColor(base, [255, 255, 255], amount);
       }
       if (animation === "glitch") {
-        if (time % 2400 >= 300) return base;
+        if (time % glitchPeriod >= 300) return base;
         return mixColor(base, glyphNoise(Math.floor(time / 60), index) & 1n ?
           [0, 255, 255] : [255, 0, 255], 0.75);
       }
@@ -897,7 +902,7 @@
       return mixColor(from, to, blend);
     }
 
-    function pipelineColor(style, time, index, length) {
+    function pipelineColor(style, time, index, length, rawTime) {
       const base = rgb(style.color), second = rgb(style.color2);
       const paletteBase = paletteColor(style.palette, time, index, length, base);
       let color = paletteBase;
@@ -910,7 +915,7 @@
             second, style.palette);
         }
       }
-      const effectTime = Math.floor((time / style.animationSpeed) * style.effectSpeed);
+      const effectTime = Math.floor(rawTime * style.effectSpeed);
       const sources = [];
       if (style.effects.includes("colour cycle"))
         sources.push(animatedColor("holographic", effectTime, 0, length, color, second));
@@ -939,8 +944,17 @@
       }
       for (const [effect, animation] of [
         ["breathe", "pulse"], ["shine", "shimmer"], ["sparkles", "sparkle"], ["glitch", "glitch"]
-      ]) if (style.effects.includes(effect))
-        color = animatedColor(animation, effectTime, index, length, color, second);
+      ]) if (style.effects.includes(effect)) {
+        if (effect === "glitch" && style.effects.includes("decode")) {
+          if (glyphEffect("decode", effectTime, index, length).scramble)
+            color = animatedColor(animation, effectTime, index, length, color, second, [], 300);
+          else if (style.effects.includes("swap text"))
+            color = animatedColor(animation, effectTime, index, length, color, second, [], swapTextIntervalMs);
+        } else {
+          color = animatedColor(animation, effectTime, index, length, color, second, [],
+            effect === "glitch" && style.effects.includes("swap text") ? swapTextIntervalMs : 2400);
+        }
+      }
       return color;
     }
 
@@ -1148,6 +1162,7 @@
         animationSpeed: readSpeed(controls.animationSpeed), effectSpeed: readSpeed(controls.effectSpeed),
         palette: readPalette(controls.palette),
         outline: controls.outline.value === "auto" ? null : controls.outline.value === "true",
+        outlineMode: controls.outlineMode.value,
         outlineColor: readOptionalColor(controls.outlineColor), glowColor: readOptionalColor(controls.glowColor),
         outlineWidth: readNumber(controls.outlineWidth, 0, 3),
         glowRadius: readNumber(controls.glowRadius, 0, 6),
@@ -1164,6 +1179,7 @@
         effectSpeed: readSpeed(controls.usernameEffectSpeed),
         palette: controls.usernamePalette.value.trim() ? readPalette(controls.usernamePalette) : rank.palette,
         outline: controls.usernameOutline.value === "inherit" ? rank.outline : controls.usernameOutline.value === "true",
+        outlineMode: controls.usernameOutlineMode.value === "inherit" ? rank.outlineMode : controls.usernameOutlineMode.value,
         outlineColor: readOptionalColor(controls.usernameOutlineColor, rank.outlineColor),
         glowColor: readOptionalColor(controls.usernameGlowColor, rank.glowColor),
         outlineWidth: readNumber(controls.usernameOutlineWidth, 0, 3, rank.outlineWidth),
@@ -1196,6 +1212,7 @@
           effect: style.effects.length > 1 ? style.effects : style.effects[0] || "none", animationSpeed: style.animationSpeed, effectSpeed: style.effectSpeed,
           outlineWidth: style.outlineWidth, glowRadius: style.glowRadius, glowStrength: style.glowStrength };
         if (style.outlineColor) result.outlineColor = style.outlineColor;
+        if (style.outlineMode === "darken") result.outlineMode = "darken";
         if (style.outline !== null) result.outline = style.outline;
         if (style.glowColor) result.glowColor = style.glowColor;
         if (style.animations.includes("gradient wave")) result.color2 = style.color2;
@@ -1221,6 +1238,8 @@
           ["glowRadius", controls.usernameGlowRadius], ["glowStrength", controls.usernameGlowStrength]
         ]) if (!control.value.trim()) delete rank.username[field];
         if (controls.usernameOutline.value === "inherit") delete rank.username.outline;
+        if (controls.usernameOutlineMode.value === "inherit") delete rank.username.outlineMode;
+        else rank.username.outlineMode = controls.usernameOutlineMode.value;
       }
       const ranks = Object.create(null);
       ranks[key] = rank;
@@ -1260,7 +1279,7 @@
       const time = now - startedAt;
       if (!currentStyles) { requestAnimationFrame(animate); return; }
       const label = currentStyles.rank.effects.includes("swap text") &&
-        Math.floor(time * currentStyles.rank.effectSpeed / 2000) % 2 === 1
+        Math.floor(time * currentStyles.rank.effectSpeed / swapTextIntervalMs) % 2 === 1
         ? controls.alternateRank.value : controls.label.value;
       if (label !== displayedLabel) renderGlyphs(label, false);
       const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&?";
@@ -1287,12 +1306,14 @@
           movement.visible = movement.visible && layer.visible;
           movement.scramble ||= layer.scramble;
         }
-        const color = pipelineColor(style, Math.floor(time * style.animationSpeed), offset, length);
+        const color = pipelineColor(style, Math.floor(time * style.animationSpeed), offset, length, time);
         const neon = style.animations.includes("neon glow") || style.effects.includes("neon");
         const defaultHalo = style.animations.includes("neon glow") && !style.effects.length
           ? paletteColor(style.palette, time * style.animationSpeed, offset, length, rgb(style.color))
           : color;
-        const outline = cssColor(style.outlineColor ? rgb(colorValue(style.outlineColor)) : [0, 0, 0]);
+        const outline = cssColor(style.outlineMode === "darken"
+          ? color.map(channel => Math.floor(channel / 4))
+          : style.outlineColor ? rgb(colorValue(style.outlineColor)) : [0, 0, 0]);
         const halo = style.glowColor ? rgb(colorValue(style.glowColor)) : defaultHalo;
         const haloCss = `rgba(${halo.map(Math.round).join(",")},${style.glowStrength})`;
         const shadows = [];
@@ -1321,7 +1342,7 @@
         glyph.style.transform = `translate(${movement.x}px, ${movement.y}px)`;
         glyph.style.textShadow = textShadow;
         glyph.style.webkitTextStroke = "0";
-        if (movement.scramble) {
+        if (movement.scramble && !/\s/u.test(glyph.dataset.original)) {
           const bucket = Math.floor(time * style.effectSpeed / 60);
           glyph.textContent = charset[Math.floor(randomValue(bucket, index) * charset.length)];
         } else if (glyph.textContent !== glyph.dataset.original) {
