@@ -50,7 +50,6 @@
     "glowStrength": 0,
     "transitionMs": 300
   },
-{
   "Qtiey-3005c40c-9650-4f8c-8882-f3b897f5a431": {
     "rank": "{❄ICEY❄}",
     "color": "#FFFFFF",
@@ -65,7 +64,7 @@
     "outlineWidth": 0,
     "glowRadius": 2,
     "glowStrength": 0.3137254901960784,
-    "outline": true,
+    "outline": false,
     "color2": "#0000FF",
     "transitionMs": 300,
     "alternateRank": "{☁ICEY☁}",
