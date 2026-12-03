@@ -20,7 +20,7 @@
     "effect": "decode",
     "animationSpeed": 1,
     "effectSpeed": 1,
-    "outlineWidth": 3,
+    "outlineWidth": 1,
     "glowRadius": 2,
     "glowStrength": 0.3137254901960784,
     "outlineMode": "darken",
