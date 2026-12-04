@@ -22,6 +22,7 @@
     "effectSpeed": 1,
     "outlineWidth": 1,
     "glowRadius": 2,
+    "bold": true,
     "glowStrength": 0.3137254901960784,
     "outlineMode": "darken",
     "outline": true,
