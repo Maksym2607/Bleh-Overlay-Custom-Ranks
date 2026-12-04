@@ -34,6 +34,7 @@
       "effect": "none",
       "animationSpeed": 1,
       "effectSpeed": 1,
+      "bold": false,
       "color2": "#696969"
     }
   },
