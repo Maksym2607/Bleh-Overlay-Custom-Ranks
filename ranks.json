@@ -3,7 +3,7 @@
     "rank": "[BLEH]",
     "color": "#FF0000",
     "color2": "#454545",
-    "animation": "gradient wave",
+    "animation": "none",
     "effect": "wave",
     "animationSpeed": 1,
     "effectSpeed": 1,
