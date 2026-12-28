@@ -11,7 +11,6 @@
     "glowRadius": 2,
     "glowStrength": 0,
     "transitionMs": 300
-  }
 },
   
   "braindeathV1-e3c50f56-8314-4533-b51d-b1f8b2411554": {
@@ -93,7 +92,6 @@
     "glowStrength": 0.3137254901960784,
     "color2": "#2D93E1",
     "transitionMs": 300
-  }
 },
   "Monopoliser-c25bf00c-3b40-44dd-97d7-a4ebe679624b": {
     "rank": "Poliser",
